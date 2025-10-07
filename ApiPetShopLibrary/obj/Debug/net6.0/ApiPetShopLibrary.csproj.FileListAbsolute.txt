@@ -1,0 +1,12 @@
+C:\Igor\ProjetoPetShop\ApiRest\ApiPetShopLibrary\bin\Debug\net6.0\ApiPetShopLibrary.deps.json
+C:\Igor\ProjetoPetShop\ApiRest\ApiPetShopLibrary\bin\Debug\net6.0\ApiPetShopLibrary.dll
+C:\Igor\ProjetoPetShop\ApiRest\ApiPetShopLibrary\bin\Debug\net6.0\ApiPetShopLibrary.pdb
+C:\Igor\ProjetoPetShop\ApiRest\ApiPetShopLibrary\obj\Debug\net6.0\ApiPetShopLibrary.csproj.AssemblyReference.cache
+C:\Igor\ProjetoPetShop\ApiRest\ApiPetShopLibrary\obj\Debug\net6.0\ApiPetShopLibrary.GeneratedMSBuildEditorConfig.editorconfig
+C:\Igor\ProjetoPetShop\ApiRest\ApiPetShopLibrary\obj\Debug\net6.0\ApiPetShopLibrary.AssemblyInfoInputs.cache
+C:\Igor\ProjetoPetShop\ApiRest\ApiPetShopLibrary\obj\Debug\net6.0\ApiPetShopLibrary.AssemblyInfo.cs
+C:\Igor\ProjetoPetShop\ApiRest\ApiPetShopLibrary\obj\Debug\net6.0\ApiPetShopLibrary.csproj.CoreCompileInputs.cache
+C:\Igor\ProjetoPetShop\ApiRest\ApiPetShopLibrary\obj\Debug\net6.0\ApiPetShopLibrary.dll
+C:\Igor\ProjetoPetShop\ApiRest\ApiPetShopLibrary\obj\Debug\net6.0\refint\ApiPetShopLibrary.dll
+C:\Igor\ProjetoPetShop\ApiRest\ApiPetShopLibrary\obj\Debug\net6.0\ApiPetShopLibrary.pdb
+C:\Igor\ProjetoPetShop\ApiRest\ApiPetShopLibrary\obj\Debug\net6.0\ref\ApiPetShopLibrary.dll
