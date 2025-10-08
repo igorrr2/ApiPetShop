@@ -1,29 +1,25 @@
-# Build stage
-FROM mcr.microsoft.com/dotnet/sdk:7.0 AS build
-WORKDIR /src
+#See https://aka.ms/customizecontainer to learn how to customize your debug container and how Visual Studio uses this Dockerfile to build your images for faster debugging.
 
-# Copia o .csproj do subdiretório ApiPetShop
-COPY ApiPetShop/*.csproj ./ApiPetShop/
-WORKDIR /src/ApiPetShop
-
-# Restaura dependências
-RUN dotnet restore
-
-# Copia todo o código
-COPY ApiPetShop/. ./
-
-# Publica a aplicação
-RUN dotnet publish -c Release -o /app
-
-# Runtime stage
-FROM mcr.microsoft.com/dotnet/aspnet:7.0
+FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS base
+USER app
 WORKDIR /app
+EXPOSE 8080
+EXPOSE 8081
 
-# Copia os arquivos publicados
-COPY --from=build /app .
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+ARG BUILD_CONFIGURATION=Release
+WORKDIR /ApiPetShop
+COPY ["ApiPetShop/ApiPetShop.csproj", "ApiPetShop/"]
+RUN dotnet restore "./ApiPetShop.csproj"
+COPY . .
 
-# Expõe a porta 5000
-EXPOSE 5000
+RUN dotnet build "ApiPetShop/ApiPetShop.csproj" -c $BUILD_CONFIGURATION -o /app/build
 
-# Entry point da aplicação
+FROM build AS publish
+ARG BUILD_CONFIGURATION=Release
+RUN dotnet publish "ApiPetShop/ApiPetShop.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+
+FROM base AS final
+WORKDIR /app
+COPY --from=publish /app/publish .
 ENTRYPOINT ["dotnet", "ApiPetShop.dll"]
