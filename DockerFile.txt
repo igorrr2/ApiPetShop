@@ -1,14 +1,29 @@
 # Build stage
 FROM mcr.microsoft.com/dotnet/sdk:7.0 AS build
 WORKDIR /src
-COPY *.csproj .
+
+# Copia o .csproj do subdiretório ApiPetShop
+COPY ApiPetShop/*.csproj ./ApiPetShop/
+WORKDIR /src/ApiPetShop
+
+# Restaura dependências
 RUN dotnet restore
-COPY . .
+
+# Copia todo o código
+COPY ApiPetShop/. ./
+
+# Publica a aplicação
 RUN dotnet publish -c Release -o /app
 
 # Runtime stage
 FROM mcr.microsoft.com/dotnet/aspnet:7.0
 WORKDIR /app
+
+# Copia os arquivos publicados
 COPY --from=build /app .
+
+# Expõe a porta 5000
 EXPOSE 5000
+
+# Entry point da aplicação
 ENTRYPOINT ["dotnet", "ApiPetShop.dll"]
